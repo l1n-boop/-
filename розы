@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Теневые Розы — Летопись Миров</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #0a0608;
+    --void: #0f0a12;
+    --shadow: #1a0f20;
+    --dark-rose: #3d1a2e;
+    --rose: #8b2252;
+    --pale-rose: #c4567a;
+    --dusty-rose: #e8a0b4;
+    --gold: #c9922a;
+    --pale-gold: #e8c87a;
+    --ash: #d4c8cc;
+    --mist: #a89faa;
+    --ghost: #f0eaf2;
+    --teal: #1e4a4a;
+    --pale-teal: #4a9090;
+    --text: #e8dde8;
+    --text-dim: #a898a8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--deep);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── BACKGROUND TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(139,34,82,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 90%, rgba(30,74,74,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(61,26,46,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── ORNAMENTAL PATTERNS ── */
+  .pattern-overlay {
+    position: fixed;
+    inset: 0;
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M30 0 L32 10 L30 8 L28 10 Z M30 60 L32 50 L30 52 L28 50 Z M0 30 L10 32 L8 30 L10 28 Z M60 30 L50 32 L52 30 L50 28 Z'/%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3Ccircle cx='0' cy='0' r='1'/%3E%3Ccircle cx='60' cy='0' r='1'/%3E%3Ccircle cx='0' cy='60' r='1'/%3E%3Ccircle cx='60' cy='60' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-bottom: 1px solid rgba(139,34,82,0.3);
+    background: linear-gradient(180deg, rgba(61,26,46,0.5) 0%, transparent 100%);
+  }
+
+  .header-ornament {
+    font-size: 13px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .site-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(28px, 5vw, 58px);
+    font-weight: 900;
+    color: var(--ghost);
+    text-shadow:
+      0 0 40px rgba(139,34,82,0.6),
+      0 0 80px rgba(139,34,82,0.3),
+      0 2px 4px rgba(0,0,0,0.8);
+    line-height: 1.15;
+    letter-spacing: 2px;
+    animation: titleGlow 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes titleGlow {
+    from { text-shadow: 0 0 40px rgba(139,34,82,0.5), 0 0 80px rgba(139,34,82,0.2), 0 2px 4px rgba(0,0,0,0.8); }
+    to { text-shadow: 0 0 60px rgba(196,86,122,0.7), 0 0 120px rgba(139,34,82,0.4), 0 2px 4px rgba(0,0,0,0.8); }
+  }
+
+  .site-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(14px, 2vw, 20px);
+    color: var(--mist);
+    margin-top: 12px;
+    letter-spacing: 1px;
+  }
+
+  .rose-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px auto;
+    color: var(--rose);
+    font-size: 20px;
+  }
+
+  .rose-divider::before,
+  .rose-divider::after {
+    content: '';
+    flex: 1;
+    max-width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,6,8,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(139,34,82,0.25);
+    padding: 0 20px;
+  }
+
+  .nav-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--rose);
+    transition: width 0.3s;
+  }
+
+  .nav-btn:hover { color: var(--dusty-rose); }
+  .nav-btn:hover::after { width: 80%; }
+
+  .nav-btn.active {
+    color: var(--pale-rose);
+  }
+  .nav-btn.active::after { width: 80%; }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .tab-panel { display: none; animation: fadeIn 0.4s ease; }
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PAGE HEADING ── */
+  .page-heading {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .page-heading h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 3.5vw, 40px);
+    color: var(--ghost);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+  }
+
+  .page-heading p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--mist);
+    font-size: 16px;
+  }
+
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 16px 0;
+    color: var(--gold);
+    font-size: 16px;
+  }
+
+  .ornament-line::before, .ornament-line::after {
+    content: '';
+    flex: 1;
+    max-width: 180px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* ── CARDS ── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+
+  .card {
+    background: linear-gradient(135deg, rgba(26,15,32,0.9) 0%, rgba(15,10,18,0.9) 100%);
+    border: 1px solid rgba(139,34,82,0.2);
+    border-radius: 2px;
+    padding: 28px 32px;
+    position: relative;
+    transition: all 0.35s;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: linear-gradient(135deg, rgba(139,34,82,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .card:hover { border-color: rgba(139,34,82,0.5); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 30px rgba(139,34,82,0.1); }
+  .card:hover::before { opacity: 1; }
+
+  .card-corner {
+    position: absolute;
+    width: 20px; height: 20px;
+    border-color: var(--rose);
+    border-style: solid;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+  }
+  .card:hover .card-corner { opacity: 1; }
+  .card-corner.tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+  .card-corner.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
+  .card-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; }
+  .card-corner.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+  .card-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--ghost);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .card p {
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.75;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* CHARACTER CARDS */
+  .char-card {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .char-portrait {
+    width: 90px;
+    height: 110px;
+    background: var(--shadow);
+    border: 1px solid rgba(139,34,82,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .char-portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(139,34,82,0.15) 0%, transparent 60%);
+  }
+
+  .char-info .char-name {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    color: var(--ghost);
+    margin-bottom: 4px;
+  }
+
+  .char-role {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--pale-rose);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .char-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .trait {
+    background: rgba(139,34,82,0.15);
+    border: 1px solid rgba(139,34,82,0.3);
+    color: var(--dusty-rose);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 1px;
+  }
+
+  .trait.teal {
+    background: rgba(30,74,74,0.2);
+    border-color: rgba(74,144,144,0.3);
+    color: var(--pale-teal);
+  }
+
+  .trait.gold {
+    background: rgba(201,146,42,0.1);
+    border-color: rgba(201,146,42,0.3);
+    color: var(--pale-gold);
+  }
+
+  /* ── LORE SECTIONS ── */
+  .lore-section {
+    margin-bottom: 50px;
+    padding: 36px 40px;
+    background: linear-gradient(135deg, rgba(26,15,32,0.7) 0%, rgba(10,6,8,0.7) 100%);
+    border-left: 3px solid var(--rose);
+    position: relative;
+  }
+
+  .lore-section::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    border-top: 1px solid rgba(139,34,82,0.2);
+    border-right: 1px solid rgba(139,34,82,0.2);
+  }
+
+  .lore-section h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--pale-rose);
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .lore-section p {
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    font-size: 16px;
+  }
+
+  .lore-section p:last-child { margin-bottom: 0; }
+
+  /* ── QUOTE BLOCK ── */
+  .quote-block {
+    margin: 28px 0;
+    padding: 24px 36px;
+    border-left: 2px solid var(--gold);
+    background: rgba(201,146,42,0.04);
+    position: relative;
+  }
+
+  .quote-block::before {
+    content: '\201C';
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    font-size: 60px;
+    color: var(--gold);
+    opacity: 0.3;
+    font-family: 'IM Fell English', serif;
+    line-height: 1;
+  }
+
+  .quote-block p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ash);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .quote-attr {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--rose), var(--rose), transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 40px;
+    animation: fadeIn 0.5s ease both;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 8px;
+    width: 10px; height: 10px;
+    border: 2px solid var(--rose);
+    background: var(--deep);
+    transform: rotate(45deg);
+  }
+
+  .tl-item.major::before {
+    background: var(--rose);
+    width: 14px; height: 14px;
+    left: -36px;
+    box-shadow: 0 0 12px var(--rose);
+  }
+
+  .tl-date {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .tl-title {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    color: var(--ghost);
+    margin-bottom: 8px;
+  }
+
+  .tl-desc {
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── WORLD MAP SVG ── */
+  .map-container {
+    background: rgba(10,6,8,0.8);
+    border: 1px solid rgba(139,34,82,0.25);
+    border-radius: 2px;
+    padding: 30px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(139,34,82,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .world-map-svg {
+    width: 100%;
+    max-width: 900px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* ── FACTS GRID ── */
+  .fact-item {
+    padding: 20px 24px;
+    background: rgba(26,15,32,0.6);
+    border: 1px solid rgba(139,34,82,0.15);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .fact-item:hover {
+    border-color: rgba(139,34,82,0.4);
+    background: rgba(61,26,46,0.3);
+  }
+
+  .fact-icon { font-size: 28px; margin-bottom: 12px; }
+  .fact-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--pale-rose);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .fact-text {
+    color: var(--text-dim);
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  /* ── GLOSSARY ── */
+  .glossary-item {
+    border-bottom: 1px solid rgba(139,34,82,0.1);
+    padding: 18px 0;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    align-items: baseline;
+  }
+
+  .glossary-item:last-child { border-bottom: none; }
+
+  .glossary-term {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    color: var(--pale-rose);
+    font-weight: 600;
+  }
+
+  .glossary-def {
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── BESTIARY / MAGIC ── */
+  .magic-school {
+    padding: 30px 35px;
+    background: linear-gradient(135deg, rgba(30,74,74,0.1) 0%, rgba(10,6,8,0.8) 100%);
+    border: 1px solid rgba(74,144,144,0.15);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+
+  .magic-school:hover { border-color: rgba(74,144,144,0.35); }
+
+  .magic-school h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: var(--pale-teal);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  .magic-school p { color: var(--text-dim); font-size: 15px; }
+
+  /* ── PROPHECY ── */
+  .prophecy-box {
+    text-align: center;
+    padding: 50px 40px;
+    background: rgba(26,15,32,0.8);
+    border: 1px solid rgba(201,146,42,0.2);
+    margin: 30px 0;
+    position: relative;
+  }
+
+  .prophecy-box::before, .prophecy-box::after {
+    content: '✦';
+    position: absolute;
+    top: 20px;
+    color: var(--gold);
+    font-size: 18px;
+    opacity: 0.5;
+  }
+
+  .prophecy-box::before { left: 24px; }
+  .prophecy-box::after { right: 24px; }
+
+  .prophecy-text {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.2vw, 22px);
+    color: var(--ash);
+    line-height: 2;
+    letter-spacing: 0.5px;
+  }
+
+  .prophecy-text .highlight { color: var(--pale-gold); }
+
+  /* ── STAT BARS ── */
+  .stat-row { margin-bottom: 14px; }
+  .stat-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--mist);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .stat-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .stat-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.8s ease;
+  }
+
+  .stat-fill.rose { background: linear-gradient(90deg, var(--dark-rose), var(--pale-rose)); }
+  .stat-fill.gold { background: linear-gradient(90deg, #7a5a10, var(--pale-gold)); }
+  .stat-fill.teal { background: linear-gradient(90deg, var(--teal), var(--pale-teal)); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--void); }
+  ::-webkit-scrollbar-thumb { background: var(--dark-rose); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--rose); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(139,34,82,0.15);
+    color: var(--text-dim);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .char-card { grid-template-columns: 1fr; }
+    .glossary-item { grid-template-columns: 1fr; gap: 6px; }
+    .lore-section { padding: 24px 20px; }
+    nav .nav-inner { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+  }
+
+  /* ── FLOATING PARTICLES ── */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--rose);
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+  }
+
+  .intro-text {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    text-align: center;
+    font-size: 17px;
+    color: var(--text-dim);
+    line-height: 1.9;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+  }
+
+  .section-break {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 30px;
+    color: var(--rose);
+  }
+
+  .section-break::before, .section-break::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(139,34,82,0.4), transparent);
+  }
+
+  .section-break span {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    white-space: nowrap;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+
+  .highlight-box {
+    background: rgba(139,34,82,0.08);
+    border: 1px solid rgba(139,34,82,0.2);
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-size: 15px;
+    color: var(--text-dim);
+  }
+
+  .highlight-box strong {
+    color: var(--pale-rose);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="pattern-overlay"></div>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<header>
+  <div class="header-ornament">✦ &nbsp; Летопись Миров &nbsp; ✦</div>
+  <h1 class="site-title">Теневые Розы</h1>
+  <div class="rose-divider">✦ ✧ ✦</div>
+  <p class="site-subtitle">Где умершие не уходят, а живые не знают правды</p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showTab('home')">Начало</button>
+    <button class="nav-btn" onclick="showTab('characters')">Персонажи</button>
+    <button class="nav-btn" onclick="showTab('world')">Мироздание</button>
+    <button class="nav-btn" onclick="showTab('order')">Орден</button>
+    <button class="nav-btn" onclick="showTab('magic')">Магия</button>
+    <button class="nav-btn" onclick="showTab('timeline')">Хронология</button>
+    <button class="nav-btn" onclick="showTab('map')">Карта Миров</button>
+    <button class="nav-btn" onclick="showTab('prophecy')">Пророчества</button>
+    <button class="nav-btn" onclick="showTab('facts')">Лор и Факты</button>
+    <button class="nav-btn" onclick="showTab('glossary')">Глоссарий</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ═══════════════════════════════════ HOME ═══════════════════════════════════ -->
+  <div id="tab-home" class="tab-panel active">
+    <div class="page-heading">
+      <h2>Добро пожаловать в Летопись</h2>
+      <div class="ornament-line">✦</div>
+    </div>
+
+    <p class="intro-text">
+      В начале был не свет и не тьма. Было нечто единое, где всё существовало одновременно —
+      живые и мёртвые, мысли и материя, начало и конец. Это разрушили те, кто боялся.
+    </p>
+
+    <div class="grid-2">
+      <div class="card" onclick="showTab('characters')" style="cursor:pointer">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ Персонажи</div>
+        <h3>Действующие лица</h3>
+        <p>Лилис, Софи, Джули — три женщины, на чьих плечах лежит судьба двух миров. Хранительница из пророчества, избалованная дочь богача и бунтарка, убитая сто лет назад.</p>
+      </div>
+
+      <div class="card" onclick="showTab('world')" style="cursor:pointer">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ Мироздание</div>
+        <h3>Два мира</h3>
+        <p>Мир живых и мир мёртвых, разделённые мембраной, которую орден веками тонял под видом укрепления. Сумрачные равнины, пепельная земля и тысячи потерянных душ.</p>
+      </div>
+
+      <div class="card" onclick="showTab('order')" style="cursor:pointer">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ Организации</div>
+        <h3>Орден Теневых Роз</h3>
+        <p>Основан из страха, существует ради власти. Сотни лет хранители режут нити между мирами, не понимая, что именно это удерживает мёртвых в ловушке навсегда.</p>
+      </div>
+
+      <div class="card" onclick="showTab('timeline')" style="cursor:pointer">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ История</div>
+        <h3>Хронология событий</h3>
+        <p>От раскола единого до великого ритуала. Века заблуждений, одно убийство в прошлом и одна девочка, которая наконец спросила «почему».</p>
+      </div>
+    </div>
+
+    <div class="section-break"><span>Центральная тема</span></div>
+
+    <div class="lore-section">
+      <h3>О чём эта история</h3>
+      <p>Это история о том, как институты, созданные для защиты, становятся главной угрозой. Орден «Теневых роз» искренне верил в своё предназначение — каждый хранитель клялся и умирал за эту веру. Но их действия производили ровно противоположный эффект.</p>
+      <p>Это также история о дружбе как единственном надёжном фундаменте. Лилис и Софи нашли друг друга и смогли сделать то, что не смог орден за сотни лет. Не потому что были сильнее — а потому что не боялись правды.</p>
+      <p>И это история о справедливости, которая приходит поздно. Джули умерла сто лет назад за то, что знала истину. Только через век её миссия была завершена чужими руками — руками тех, кто оказался достаточно смелым, чтобы повторить её путь.</p>
+    </div>
+
+    <div class="quote-block">
+      <p>Настоящую гармонию не строят на страхе. Она существует сама по себе. Мы просто должны не мешать.</p>
+      <div class="quote-attr">— Лилис, после Великого Ритуала</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ CHARACTERS ═══════════════════════════════════ -->
+  <div id="tab-characters" class="tab-panel">
+    <div class="page-heading">
+      <h2>Персонажи</h2>
+      <div class="ornament-line">✦</div>
+      <p>Те, кто изменил судьбу двух миров</p>
+    </div>
+
+    <!-- LILITH -->
+    <div class="card" style="margin-bottom:28px">
+      <div class="card-corner tl"></div><div class="card-corner tr"></div>
+      <div class="card-corner bl"></div><div class="card-corner br"></div>
+      <div class="char-card">
+        <div class="char-portrait">🌹</div>
+        <div class="char-info">
+          <div class="card-tag">✦ Главный персонаж</div>
+          <div class="char-name">Лилис</div>
+          <div class="char-role">Хранительница Границ · Избранная · Разрушительница Ордена</div>
+          <p style="color:var(--text-dim); font-size:15px; margin-bottom:12px">Рождённая в ордене, выращенная как жертва. Она первой заметила, что ритуалы действуют наоборот — и хватило смелости проверить это на себе, спустившись в мир мёртвых. Вернулась другой. Остановила Великий Ритуал и восстановила равновесие, которое орден разрушал веками.</p>
+          <div class="char-traits">
+            <span class="trait">Избранная</span>
+            <span class="trait">Любопытство</span>
+            <span class="trait">Долг</span>
+            <span class="trait gold">Смелость</span>
+            <span class="trait gold">Правдоискатель</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 24px; border-top: 1px solid rgba(139,34,82,0.15); padding-top: 20px;">
+        <div class="two-col">
+          <div>
+            <div class="stat-row"><div class="stat-label"><span>Магия</span><span>88%</span></div><div class="stat-bar"><div class="stat-fill rose" style="width:88%"></div></div></div>
+            <div class="stat-row"><div class="stat-label"><span>Интеллект</span><span>95%</span></div><div class="stat-bar"><div class="stat-fill gold" style="width:95%"></div></div></div>
+            <div class="stat-row"><div class="stat-label"><span>Смелость</span><span>92%</span></div><div class="stat-bar"><div class="stat-fill teal" style="width:92%"></div></div></div>
+          </div>
+          <div>
+            <p style="font-size:14px; color:var(--text-dim); font-style:italic">"Она выросла с чувством, что её жизнь уже расписана кем-то до неё. Но в конце она сама вписала финал — не тот, который ждали."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOPHIE -->
+    <div class="card" style="margin-bottom:28px">
+      <div class="card-corner tl"></div><div class="card-corner tr"></div>
+      <div class="card-corner bl"></div><div class="card-corner br"></div>
+      <div class="char-card">
+        <div class="char-portrait" style="background: linear-gradient(135deg, #1a1228, #0f0a18);">🕯️</div>
+        <div class="char-info">
+          <div class="card-tag">✦ Ключевой персонаж</div>
+          <div class="char-name">Софи</div>
+          <div class="char-role">Дочь Покровителя · Маскировщица · Единственный Союзник</div>
+          <p style="color:var(--text-dim); font-size:15px; margin-bottom:12px">Пришла в орден как избалованная дочь богача — и именно этот образ стал её лучшей защитой. Внутри — острый ум и искренняя привязанность. Со всеми играла роль. Только с Лилис была собой. Именно она предложила «будем искать» вместо «не знаю».</p>
+          <div class="char-traits">
+            <span class="trait">Маскировка</span>
+            <span class="trait">Преданность</span>
+            <span class="trait gold">Проницательность</span>
+            <span class="trait teal">Практичность</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 24px; border-top: 1px solid rgba(139,34,82,0.15); padding-top: 20px;">
+        <div class="two-col">
+          <div>
+            <div class="stat-row"><div class="stat-label"><span>Магия</span><span>55%</span></div><div class="stat-bar"><div class="stat-fill rose" style="width:55%"></div></div></div>
+            <div class="stat-row"><div class="stat-label"><span>Хитрость</span><span>97%</span></div><div class="stat-bar"><div class="stat-fill gold" style="width:97%"></div></div></div>
+            <div class="stat-row"><div class="stat-label"><span>Верность</span><span>100%</span></div><div class="stat-bar"><div class="stat-fill teal" style="width:100%"></div></div></div>
+          </div>
+          <div>
+            <p style="font-size:14px; color:var(--text-dim); font-style:italic">"Я же не дура, просто притворяюсь. Слишком много совпадений. Слишком много жертв без результата."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JULIE -->
+    <div class="card" style="margin-bottom:28px; border-color: rgba(74,144,144,0.25);">
+      <div class="card-corner tl" style="border-color: var(--pale-teal)"></div>
+      <div class="card-corner tr" style="border-color: var(--pale-teal)"></div>
+      <div class="card-corner bl" style="border-color: var(--pale-teal)"></div>
+      <div class="card-corner br" style="border-color: var(--pale-teal)"></div>
+      <div class="char-card">
+        <div class="char-portrait" style="border-color: rgba(74,144,144,0.35);">🩶</div>
+        <div class="char-info">
+          <div class="card-tag" style="color:var(--pale-teal)">✦ Дух · Сто Лет в Мире Мёртвых</div>
+          <div class="char-name">Джули</div>
+          <div class="char-role">Первая Правдоискательница · Призрак · Проводник</div>
+          <p style="color:var(--text-dim); font-size:15px; margin-bottom:12px">Убита орденом сто лет назад за то же знание, которое потом найдёт Лилис. Не растворилась среди мёртвых — осталась собой из-за незавершённой миссии. Провела сто лет в ожидании человека, достаточно смелого чтобы повторить её путь. Наконец смогла уйти.</p>
+          <div class="char-traits">
+            <span class="trait teal">Дух</span>
+            <span class="trait teal">100 лет памяти</span>
+            <span class="trait">Горечь</span>
+            <span class="trait gold">Правда</span>
+            <span class="trait">Сарказм</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 24px; border-top: 1px solid rgba(74,144,144,0.15); padding-top: 20px;">
+        <div class="two-col">
+          <div>
+            <div class="stat-row"><div class="stat-label"><span>Магия (при жизни)</span><span>95%</span></div><div class="stat-bar"><div class="stat-fill teal" style="width:95%"></div></div></div>
+            <div class="stat-row"><div class="stat-label"><span>Воля духа</span><span>100%</span></div><div class="stat-bar"><div class="stat-fill gold" style="width:100%"></div></div></div>
+            <div class="stat-row"><div class="stat-label"><span>Терпение (100 лет)</span><span>99%</span></div><div class="stat-bar"><div class="stat-fill teal" style="width:99%"></div></div></div>
+          </div>
+          <div>
+            <p style="font-size:14px; color:var(--text-dim); font-style:italic">"Я делала. Меня убили за это сто лет назад. Теперь я смотрю, как другие пытаются. Развлекаюсь иногда."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARYEN -->
+    <div class="card" style="margin-bottom: 28px; border-color: rgba(100,60,20,0.3)">
+      <div class="card-corner tl" style="border-color: var(--gold)"></div>
+      <div class="card-corner tr" style="border-color: var(--gold)"></div>
+      <div class="card-corner bl" style="border-color: var(--gold)"></div>
+      <div class="card-corner br" style="border-color: var(--gold)"></div>
+      <div class="char-card">
+        <div class="char-portrait" style="border-color: rgba(201,146,42,0.3);">⚔️</div>
+        <div class="char-info">
+          <div class="card-tag" style="color:var(--gold)">✦ Антагонист · Глава Ордена</div>
+          <div class="char-name">Арьен</div>
+          <div class="char-role">Старший Хранитель · Палач · Бывший Наставник</div>
+          <p style="color:var(--text-dim); font-size:15px; margin-bottom:12px">Был наставником Джули — и отвернулся в момент её казни. Вырастил Лилис для роли жертвы, верил в правоту ордена искренне. Не злодей по природе — человек системы, который выбрал систему вместо правды трижды: с Джули, с Лилис, и в финале.</p>
+          <div class="char-traits">
+            <span class="trait">Система</span>
+            <span class="trait">Страх Правды</span>
+            <span class="trait">Долг без Вопросов</span>
+            <span class="trait gold">Власть</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ WORLD ═══════════════════════════════════ -->
+  <div id="tab-world" class="tab-panel">
+    <div class="page-heading">
+      <h2>Мироздание</h2>
+      <div class="ornament-line">✦</div>
+      <p>Два мира, одна ткань, бесчисленные нити</p>
+    </div>
+
+    <div class="lore-section">
+      <h3>Единое — до раскола</h3>
+      <p>В начале не было ни света, ни тьмы — было нечто единое, где всё существовало одновременно. Живые и мёртвые, мысли и материя, начало и конец существовали вместе, не имея имён, потому что имена требуют отдельности.</p>
+      <p>Единое не знало страха, не знало потерь, не знало времени. Это было состояние совершенного равновесия — не потому что кто-то его поддерживал, а потому что иначе быть не могло.</p>
+    </div>
+
+    <div class="section-break"><span>Два Мира</span></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ Верхний Предел</div>
+        <h3>Мир Живых</h3>
+        <p>Привычная реальность. Свет, время, смерть. Мир, где орден имеет власть и проводит ритуалы. Некоторые места приближены к границе настолько, что мёртвых можно увидеть, прищурившись.</p>
+        <div class="char-traits" style="margin-top:16px">
+          <span class="trait">Время</span><span class="trait">Смерть</span><span class="trait gold">Орден</span><span class="trait">Свет</span>
+        </div>
+      </div>
+
+      <div class="card" style="border-color: rgba(74,144,144,0.2)">
+        <div class="card-corner tl" style="border-color: var(--pale-teal)"></div>
+        <div class="card-corner tr" style="border-color: var(--pale-teal)"></div>
+        <div class="card-corner bl" style="border-color: var(--pale-teal)"></div>
+        <div class="card-corner br" style="border-color: var(--pale-teal)"></div>
+        <div class="card-tag" style="color:var(--pale-teal)">✦ Нижний Предел</div>
+        <h3>Мир Мёртвых</h3>
+        <p>Бесконечные сумерки. Пепельная земля. Тысячи душ, которые блуждают, не находя покоя. Ни ада, ни рая — только серость и ожидание. Время здесь течёт иначе.</p>
+        <div class="char-traits" style="margin-top:16px">
+          <span class="trait teal">Сумерки</span><span class="trait teal">Пепел</span><span class="trait teal">Вечность</span><span class="trait">Покой</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-break"><span>Граница</span></div>
+
+    <div class="lore-section" style="border-left-color: var(--gold)">
+      <h3>Мембрана Между Мирами</h3>
+      <p>Граница — не стена. Изначально она была мембраной, которая пропускала сны, предчувствия, иногда призраков. Она позволяла мёртвым уходить в следующий круг, связывая их с миром живых через нити.</p>
+      <p>Нити — это связи. Родство, любовь, незаконченные дела, воспоминания. Они — дороги, по которым души находят путь к освобождению. Орден называл их опасными и резал.</p>
+      <p>После освобождения — граница стала дверью, а не стеной. Мёртвые могут уходить вовремя. Живые могут чувствовать их присутствие, не боясь.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="fact-item">
+        <div class="fact-icon">🌫️</div>
+        <div class="fact-title">Сумерки Мёртвых</div>
+        <div class="fact-text">Освещение в мире мёртвых не имеет источника. Серый свет исходит отовсюду и ниоткуда. Тени здесь не отбрасываются — они есть везде.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">🕰️</div>
+        <div class="fact-title">Иное Время</div>
+        <div class="fact-text">Несколько дней в мире мёртвых могут быть часами для живого. Или наоборот. Субъективность времени делает переход особенно опасным.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">💭</div>
+        <div class="fact-title">Память Душ</div>
+        <div class="fact-text">Большинство душ со временем теряют имена и воспоминания. Лишь те, у кого есть незавершённая миссия, сохраняют себя — как Джули.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">🌌</div>
+        <div class="fact-title">Следующий Круг</div>
+        <div class="fact-text">Куда уходят освобождённые души — неизвестно. Этот вопрос остаётся открытым даже после событий основного сюжета.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">🪢</div>
+        <div class="fact-title">Нити Связи</div>
+        <div class="fact-text">Нити между мирами — не магия ордена. Они возникают сами: из любви, родства, общих воспоминаний. Резать их значит отрезать путь домой.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">👁️</div>
+        <div class="fact-title">Трещины</div>
+        <div class="fact-text">В местах, где граница истончилась сильнее всего, мёртвых можно увидеть невооружённым взглядом — если прищуриться в правильный момент.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ ORDER ═══════════════════════════════════ -->
+  <div id="tab-order" class="tab-panel">
+    <div class="page-heading">
+      <h2>Орден Теневых Роз</h2>
+      <div class="ornament-line">✦</div>
+      <p>Основан из страха. Существовал ради власти. Разрушён правдой.</p>
+    </div>
+
+    <div class="highlight-box">
+      <strong>⚠ Ирония Ордена</strong>
+      Организация, созданная для защиты границ между мирами, на протяжении сотен лет планомерно эти границы разрушала. Каждый ритуал «укрепления» делал мембрану тоньше. Каждая жертва приближала катастрофу. Орден боролся с последствиями собственных действий, не осознавая, что стал причиной проблемы.
+    </div>
+
+    <div class="lore-section">
+      <h3>Основание</h3>
+      <p>Орден возник из страха первых хранителей, которые видели, как мёртвые иногда «просачиваются» в мир живых. Это рождало кошмары. Они решили, что их долг — сделать границы непроницаемыми.</p>
+      <p>Они создали ритуальные ножницы — инструмент для разрезания нитей между мирами. Первый ритуал прошёл успешно. Второй тоже. Они не замечали, что после каждого ритуала появляются новые нити — толще прежних.</p>
+    </div>
+
+    <div class="lore-section" style="border-left-color: var(--gold)">
+      <h3>Структура Власти</h3>
+      <p>На вершине — совет старейшин. Ниже — старшие хранители. Ещё ниже — хранители, ученики, послушники. Орден принимал детей из бедных семей (бесплатное образование взамен на службу) и детей богатых покровителей (деньги взамен на привилегии).</p>
+      <p>Пророчества использовались как инструмент контроля. Лилис вырастили «избранной» не для спасения — а для роли жертвы в финальном ритуале. Пророчество было ловушкой.</p>
+    </div>
+
+    <div class="lore-section" style="border-left-color: rgba(74,144,144,0.6)">
+      <h3>Ритуал Ножниц</h3>
+      <p>Главный ритуал ордена. Хранители находят нити, связывающие миры, и перерезают их специальными ритуальными ножницами. Ритуал требует жертвы — не обязательно человеческой, но всегда чего-то ценного.</p>
+      <p>Результат: вместо укрепления — ослабление. Вместо покоя для мёртвых — новые цепи. Нити, которые орден режет, — это дороги, по которым души находят путь к освобождению.</p>
+    </div>
+
+    <div class="section-break"><span>Падение</span></div>
+
+    <div class="quote-block">
+      <p>Орден не спасает миры, Лилис. Орден кормит свою власть нашими страхами.</p>
+      <div class="quote-attr">— Софи</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ Что произошло</div>
+        <h3>После Великого Ритуала</h3>
+        <p>Орден перестал существовать в прежнем виде. Часть хранителей ушли, не в силах принять правду. Часть остались и начали учиться заново. Лилис отказалась от любых титулов.</p>
+      </div>
+      <div class="card">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ Новый Путь</div>
+        <h3>Библиотека Истины</h3>
+        <p>Лилис и Софи обосновались в руинах святилища. Они разбирают архивы, находят забытые знания, помогают душам. Границы теперь — двери, а не стены.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ MAGIC ═══════════════════════════════════ -->
+  <div id="tab-magic" class="tab-panel">
+    <div class="page-heading">
+      <h2>Магия и Искусства</h2>
+      <div class="ornament-line">✦</div>
+      <p>Работа с нитями между мирами</p>
+    </div>
+
+    <div class="magic-school">
+      <h3>✂️ Искусство Ножниц</h3>
+      <p>Официальная магия ордена. Хранители обучаются чувствовать нити между мирами и перерезать их ритуальными ножницами. Требует медитативного состояния, ритуальных компонентов и жертвы. Считалось высшим искусством — пока не выяснилось, что оно разрушает равновесие.</p>
+    </div>
+
+    <div class="magic-school" style="background: linear-gradient(135deg, rgba(139,34,82,0.08) 0%, rgba(10,6,8,0.8) 100%); border-color: rgba(139,34,82,0.2)">
+      <h3 style="color: var(--pale-rose)">🌸 Искусство Слияния</h3>
+      <p>Запрещённая магия, описанная в древних свитках. Не разрезает нити — соединяет. Работает не против природы миров, а вместе с ней. Лилис применила его в финале, обратив Великий Ритуал. Требует полного понимания природы равновесия — не страха, а принятия.</p>
+    </div>
+
+    <div class="magic-school" style="background: linear-gradient(135deg, rgba(201,146,42,0.06) 0%, rgba(10,6,8,0.8) 100%); border-color: rgba(201,146,42,0.15)">
+      <h3 style="color: var(--pale-gold)">👁️ Искусство Перехода</h3>
+      <p>Запрещённый ритуал физического перемещения в мир мёртвых. Болезненный процесс — «как будто кожу содрали, а потом надели заново, но чужую». Никто не проводил его столетиями до Лилис. Риск — застрять или вернуться изменённым.</p>
+    </div>
+
+    <div class="magic-school" style="background: linear-gradient(135deg, rgba(30,74,74,0.12) 0%, rgba(10,6,8,0.8) 100%); border-color: rgba(74,144,144,0.2)">
+      <h3>🌊 Магия Духов</h3>
+      <p>Способности, которыми обладают духи, сохранившие сознание. Джули могла шагать из тени в тень, появляться в физическом пространстве живых и держать хранителей, не позволяя им двигаться. Физический контакт с духом невозможен для живых — нельзя ни коснуться, ни прогнать.</p>
+    </div>
+
+    <div class="section-break"><span>Артефакты</span></div>
+
+    <div class="grid-3">
+      <div class="fact-item">
+        <div class="fact-icon">✂️</div>
+        <div class="fact-title">Ритуальные Ножницы</div>
+        <div class="fact-text">Созданы первыми хранителями. Способны резать нити между мирами. Орудие разрушения под видом защиты. После финала — их судьба неизвестна.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">📜</div>
+        <div class="fact-title">Запрещённый Свиток</div>
+        <div class="fact-text">Древний текст в разделе библиотеки, считавшемся утерянным. Содержит правду об изначальном единстве миров и природе ритуалов. Автор, вероятно, был убит.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">🕯️</div>
+        <div class="fact-title">Алтарь Великого Ритуала</div>
+        <div class="fact-text">Центральный алтарь святилища, где должны были принести Лилис в жертву. Место, где всё и завершилось — но иначе, чем планировал орден.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ TIMELINE ═══════════════════════════════════ -->
+  <div id="tab-timeline" class="tab-panel">
+    <div class="page-heading">
+      <h2>Хронология</h2>
+      <div class="ornament-line">✦</div>
+      <p>От начала мироздания до освобождения</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item major">
+        <div class="tl-date">✦ До Времён</div>
+        <div class="tl-title">Единое</div>
+        <div class="tl-desc">Всё существует как одно целое. Ни разделения, ни страха, ни времени. Свет и тьма — части одного.</div>
+      </div>
+
+      <div class="tl-item major">
+        <div class="tl-date">✦ Эра Нулевая</div>
+        <div class="tl-title">Раскол</div>
+        <div class="tl-desc">Единое раскалывается. Одни говорят — из-за страха первых людей. Другие — из-за жажды власти. Третьи — это просто случайность, как искривление ткани. Появляются два мира и граница между ними.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">✦ Первая Эра</div>
+        <div class="tl-title">Основание Ордена</div>
+        <div class="tl-desc">Первые хранители видят, как мёртвые иногда просачиваются к живым. Создают орден «Теневых роз», чтобы сделать границы непроницаемыми. Изготавливают ритуальные ножницы.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">✦ Столетия</div>
+        <div class="tl-title">Века Ритуалов</div>
+        <div class="tl-desc">Орден режет нити, проводит ритуалы, копит власть. Границы становятся тоньше, но орден не замечает или не хочет замечать. Растёт число потерянных душ в мире мёртвых.</div>
+      </div>
+
+      <div class="tl-item major">
+        <div class="tl-date">✦ ~125 лет назад</div>
+        <div class="tl-title">Джули находит Правду</div>
+        <div class="tl-desc">Молодой старший хранитель Джули обнаруживает в архиве запрещённые свитки. Понимает: ритуалы разрушают, а не защищают. Идёт к своему наставнику Арьену.</div>
+      </div>
+
+      <div class="tl-item major">
+        <div class="tl-date">✦ ~125 лет назад</div>
+        <div class="tl-title">Казнь Джули</div>
+        <div class="tl-desc">Кто-то доносит. Джули арестовывают, обвиняют в ереси. Приносят в жертву во время большого ритуала. Арьен отводит глаза. Джули умирает, но не уходит — её дух остаётся в мире мёртвых.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">✦ 100 лет</div>
+        <div class="tl-title">Ожидание Джули</div>
+        <div class="tl-desc">Джули наблюдает за орденом из мира мёртвых. Помогает новоприбывшим душам. Ждёт человека, который снова найдёт правду. Подкидывает подсказки — «тем, кто достаточно смел».</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">✦ ~20 лет назад</div>
+        <div class="tl-title">Рождение Лилис в Ордене</div>
+        <div class="tl-desc">Лилис рождается в семье хранительниц. Пророчество называет её избранной. Орден начинает готовить её — как жертву для будущего Великого Ритуала.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">✦ Несколько лет спустя</div>
+        <div class="tl-title">Появление Софи</div>
+        <div class="tl-desc">В монастырь приходит дочь богатого покровителя. Лилис ненавидит её первые полгода. Потом Софи садится рядом в библиотеке и начинает слушать. Начинается дружба.</div>
+      </div>
+
+      <div class="tl-item major">
+        <div class="tl-date">✦ Год X</div>
+        <div class="tl-title">Открытие Лилис</div>
+        <div class="tl-desc">Участвуя в рядовом ритуале, Лилис замечает: после него миры не стали дальше — стали ближе. Начинает следить. Проверяет снова и снова. Понимает: она права. Рассказывает только Софи.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">✦ Год X + 6 месяцев</div>
+        <div class="tl-title">Запрещённый Свиток</div>
+        <div class="tl-desc">Лилис и Софи читают архивы ночами. Находят тот же текст, который нашла Джули. Узнают правду об изначальном единстве миров и о природе ритуалов.</div>
+      </div>
+
+      <div class="tl-item major">
+        <div class="tl-date">✦ Год X + 7 месяцев</div>
+        <div class="tl-title">Переход в Мир Мёртвых</div>
+        <div class="tl-desc">Лилис проводит запрещённый ритуал перехода. Видит всё своими глазами: потерянные души, цепи ритуалов, отсутствие пути к освобождению. Встречает Джули.</div>
+      </div>
+
+      <div class="tl-item major">
+        <div class="tl-date">✦ Ночь Великого Ритуала</div>
+        <div class="tl-title">Конец Ордена</div>
+        <div class="tl-desc">Лилис узнаёт, что она — жертва. Джули приходит к Софи. Они разрабатывают план. Во время ритуала Джули шагает в круг старейшин. Лилис обращает ритуал — вместо разрыва создаёт слияние. Границы становятся дверями. Джули уходит.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">✦ После</div>
+        <div class="tl-title">Новый Порядок</div>
+        <div class="tl-desc">Орден распадается. Лилис и Софи живут в руинах святилища, разбирают архивы, помогают душам. Мёртвые уходят вовремя. Живые чувствуют их присутствие без страха.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ MAP ═══════════════════════════════════ -->
+  <div id="tab-map" class="tab-panel">
+    <div class="page-heading">
+      <h2>Карта Миров</h2>
+      <div class="ornament-line">✦</div>
+      <p>Визуальное устройство мироздания</p>
+    </div>
+
+    <div class="map-container">
+      <svg class="world-map-svg" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="liveGrad" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#3d1a2e" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#0a0608" stop-opacity="1"/>
+          </radialGradient>
+          <radialGradient id="deadGrad" cx="50%" cy="70%" r="60%">
+            <stop offset="0%" stop-color="#1e4a4a" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#050a0a" stop-opacity="1"/>
+          </radialGradient>
+          <radialGradient id="borderGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8b2252" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#8b2252" stop-opacity="0.05"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="softGlow">
+            <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- МИР ЖИВЫХ -->
+        <rect x="0" y="0" width="900" height="245" fill="url(#liveGrad)"/>
+        <text x="450" y="30" text-anchor="middle" fill="#c4567a" font-family="Cinzel" font-size="13" letter-spacing="6" opacity="0.8">МИР ЖИВЫХ</text>
+
+        <!-- Монастырь / Святилище -->
+        <g filter="url(#glow)">
+          <polygon points="310,140 330,90 350,140" fill="#8b2252" opacity="0.9"/>
+          <rect x="295" y="140" width="70" height="55" fill="#5a1535" opacity="0.85"/>
+          <line x1="295" y1="140" x2="295" y2="195" stroke="#c4567a" stroke-width="1" opacity="0.5"/>
+          <line x1="365" y1="140" x2="365" y2="195" stroke="#c4567a" stroke-width="1" opacity="0.5"/>
+          <rect x="318" y="165" width="14" height="20" fill="#3d1a2e" opacity="0.8"/>
+          <text x="330" y="215" text-anchor="middle" fill="#e8a0b4" font-family="Cinzel" font-size="9" letter-spacing="2">СВЯТИЛИЩЕ ОРДЕНА</text>
+        </g>
+
+        <!-- Библиотека -->
+        <g filter="url(#glow)">
+          <rect x="530" y="110" width="80" height="65" fill="#2d0e1e" opacity="0.85"/>
+          <rect x="545" y="95" width="50" height="18" fill="#3d1a2e" opacity="0.8"/>
+          <line x1="530" y1="130" x2="610" y2="130" stroke="#c9922a" stroke-width="0.5" opacity="0.4"/>
+          <line x1="530" y1="150" x2="610" y2="150" stroke="#c9922a" stroke-width="0.5" opacity="0.4"/>
+          <text x="570" y="198" text-anchor="middle" fill="#e8c87a" font-family="Cinzel" font-size="9" letter-spacing="2">АРХИВ</text>
+        </g>
+
+        <!-- Трещина в мире живых -->
+        <path d="M 450 200 L 440 220 L 455 230 L 445 245" stroke="#8b2252" stroke-width="1.5" fill="none" opacity="0.7" stroke-dasharray="4,2"/>
+        <text x="480" y="225" fill="#8b2252" font-family="Cinzel" font-size="8" letter-spacing="1" opacity="0.7">ТРЕЩИНА</text>
+
+        <!-- ГРАНИЦА -->
+        <rect x="0" y="245" width="900" height="110" fill="url(#borderGrad)"/>
+        <line x1="0" y1="245" x2="900" y2="245" stroke="#8b2252" stroke-width="1.5" stroke-dasharray="8,4" opacity="0.7"/>
+        <line x1="0" y1="355" x2="900" y2="355" stroke="#4a9090" stroke-width="1.5" stroke-dasharray="8,4" opacity="0.5"/>
+
+        <!-- Нити (связи) -->
+        <line x1="200" y1="245" x2="220" y2="355" stroke="#c9922a" stroke-width="0.8" opacity="0.5" stroke-dasharray="3,3"/>
+        <line x1="330" y1="245" x2="310" y2="355" stroke="#c9922a" stroke-width="0.8" opacity="0.4" stroke-dasharray="3,3"/>
+        <line x1="500" y1="245" x2="480" y2="355" stroke="#c9922a" stroke-width="0.8" opacity="0.5" stroke-dasharray="3,3"/>
+        <line x1="700" y1="245" x2="720" y2="355" stroke="#c9922a" stroke-width="0.8" opacity="0.4" stroke-dasharray="3,3"/>
+        <line x1="600" y1="245" x2="590" y2="355" stroke="#c9922a" stroke-width="0.8" opacity="0.3" stroke-dasharray="3,3"/>
+
+        <text x="450" y="285" text-anchor="middle" fill="#c4567a" font-family="Cinzel" font-size="14" letter-spacing="5" opacity="0.9">МЕМБРАНА ГРАНИЦЫ</text>
+        <text x="450" y="308" text-anchor="middle" fill="#a89faa" font-family="IM Fell English Italic" font-size="12" font-style="italic" opacity="0.7">нити связи · сны · предчувствия</text>
+        <text x="450" y="328" text-anchor="middle" fill="#c9922a" font-family="Cinzel" font-size="9" letter-spacing="3" opacity="0.6">· ДВЕРЬ, А НЕ СТЕНА ·</text>
+
+        <!-- Ключевые точки на мембране -->
+        <circle cx="330" cy="300" r="4" fill="#8b2252" opacity="0.8" filter="url(#glow)"/>
+        <circle cx="570" cy="300" r="4" fill="#8b2252" opacity="0.8" filter="url(#glow)"/>
+        <circle cx="180" cy="295" r="3" fill="#c9922a" opacity="0.6" filter="url(#glow)"/>
+
+        <!-- МИР МЁРТВЫХ -->
+        <rect x="0" y="355" width="900" height="245" fill="url(#deadGrad)"/>
+        <text x="450" y="385" text-anchor="middle" fill="#4a9090" font-family="Cinzel" font-size="13" letter-spacing="6" opacity="0.8">МИР МЁРТВЫХ</text>
+
+        <!-- Пепельные равнины -->
+        <ellipse cx="200" cy="460" rx="120" ry="40" fill="#0f2020" opacity="0.7"/>
+        <text x="200" y="465" text-anchor="middle" fill="#a89faa" font-family="IM Fell English" font-size="10" font-style="italic">пепельные равнины</text>
+
+        <!-- Души-скитальцы -->
+        <circle cx="420" cy="430" r="6" fill="#1e4a4a" opacity="0.5" filter="url(#softGlow)"/>
+        <circle cx="440" cy="450" r="4" fill="#1e4a4a" opacity="0.4" filter="url(#softGlow)"/>
+        <circle cx="460" cy="435" r="5" fill="#1e4a4a" opacity="0.5" filter="url(#softGlow)"/>
+        <circle cx="410" cy="460" r="3" fill="#1e4a4a" opacity="0.3" filter="url(#softGlow)"/>
+        <circle cx="480" cy="455" r="6" fill="#1e4a4a" opacity="0.4" filter="url(#softGlow)"/>
+        <text x="445" y="490" text-anchor="middle" fill="#4a9090" font-family="Cinzel" font-size="9" letter-spacing="2" opacity="0.6">СКИТАЮЩИЕСЯ ДУШИ</text>
+
+        <!-- Место Джули -->
+        <g filter="url(#glow)">
+          <circle cx="680" cy="450" r="18" fill="none" stroke="#4a9090" stroke-width="1" stroke-dasharray="4,3" opacity="0.7"/>
+          <circle cx="680" cy="450" r="6" fill="#4a9090" opacity="0.4"/>
+          <text x="680" y="480" text-anchor="middle" fill="#4a9090" font-family="Cinzel" font-size="9" letter-spacing="2">МЕСТО ДЖУЛИ</text>
+        </g>
+
+        <!-- Следующий круг (вверх) -->
+        <g opacity="0.5">
+          <path d="M 750 380 Q 820 360 850 330 Q 870 310 860 280" fill="none" stroke="#c9922a" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+          <text x="810" y="355" fill="#c9922a" font-family="Cinzel" font-size="9" letter-spacing="1" transform="rotate(-25, 810, 355)">СЛЕДУЮЩИЙ КРУГ</text>
+        </g>
+
+        <!-- Декоративные орнаменты -->
+        <text x="50" y="570" fill="#1e4a4a" font-family="Cinzel" font-size="60" opacity="0.07">✦</text>
+        <text x="800" y="100" fill="#3d1a2e" font-family="Cinzel" font-size="60" opacity="0.1">✦</text>
+
+        <!-- Легенда -->
+        <rect x="10" y="555" width="12" height="3" fill="#c9922a" opacity="0.7"/>
+        <text x="26" y="560" fill="#a89faa" font-family="Cinzel" font-size="8" letter-spacing="1">Нити связи</text>
+        <circle cx="16" cy="572" r="4" fill="#4a9090" opacity="0.5"/>
+        <text x="26" y="576" fill="#a89faa" font-family="Cinzel" font-size="8" letter-spacing="1">Душа</text>
+        <circle cx="16" cy="588" r="4" fill="#8b2252" opacity="0.8"/>
+        <text x="26" y="592" fill="#a89faa" font-family="Cinzel" font-size="8" letter-spacing="1">Точка перехода</text>
+      </svg>
+    </div>
+
+    <div class="grid-3">
+      <div class="fact-item">
+        <div class="fact-icon">🏛️</div>
+        <div class="fact-title">Святилище Ордена</div>
+        <div class="fact-text">Главная база «Теневых роз». Монастырь с обширной библиотекой, кельями для учеников и центральным залом ритуалов. После падения ордена — дом Лилис и Софи.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">🌫️</div>
+        <div class="fact-title">Пепельные Равнины</div>
+        <div class="fact-text">Основная территория мира мёртвых. Бесконечные равнины, покрытые серым пеплом. Здесь блуждают большинство душ, потерявших дорогу к следующему кругу.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-icon">🌐</div>
+        <div class="fact-title">Мембрана</div>
+        <div class="fact-text">Пространство между мирами. Не пустота, не стена. После событий основного сюжета превратилась из непреодолимого барьера в проницаемую границу.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ PROPHECY ═══════════════════════════════════ -->
+  <div id="tab-prophecy" class="tab-panel">
+    <div class="page-heading">
+      <h2>Пророчества и Тайны</h2>
+      <div class="ornament-line">✦</div>
+      <p>Слова, которые правили жизнями</p>
+    </div>
+
+    <div class="prophecy-box">
+      <div class="prophecy-text">
+        Рождённая в тени роз,<br>
+        <span class="highlight">пройдёт через великое испытание</span><br>
+        и приведёт орден<br>
+        к истине.
+      </div>
+    </div>
+
+    <div class="lore-section" style="margin-top: 30px">
+      <h3>Интерпретация Ордена</h3>
+      <p>Орден воспринимал пророчество буквально: Лилис — великая хранительница, которая спасёт орден в час испытания. «Великое испытание» — финальный ритуал закрытия всех трещин. Её роль — жертва, которая даст ритуалу силу.</p>
+      <p>Арьен и старейшины знали правду. Они намеренно вырастили Лилис для этой цели. Пророчество было инструментом — способом сделать жертву добровольной.</p>
+    </div>
+
+    <div class="lore-section" style="border-left-color: var(--gold)">
+      <h3>Истинная Интерпретация</h3>
+      <p>«Истина» — не истина ордена. «Привести орден к истине» оказалось значить: разрушить ложь, которой жил орден. «Великое испытание» — не ритуал смерти, а выбор между подчинением и бунтом.</p>
+      <p>Пророчество исполнилось — но совсем не так, как планировали те, кто его использовал. Это была их самая большая ошибка: решить, что они контролируют его значение.</p>
+    </div>
+
+    <div class="section-break"><span>Открытые Вопросы</span></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ Тайна</div>
+        <h3>Кто написал пророчество?</h3>
+        <p>Его происхождение неизвестно. Возможно — тот же человек, что написал запрещённый свиток о природе миров. Возможно — кто-то из ордена, кто знал правду и оставил подсказку.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ Тайна</div>
+        <h3>Почему произошёл Раскол?</h3>
+        <p>Три версии существуют, ни одна не подтверждена. Страх. Жажда власти. Случайность. Возможно — все три одновременно. Ответа нет.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ Тайна</div>
+        <h3>Что такое «Следующий Круг»?</h3>
+        <p>Куда уходят освобождённые души — неизвестно. Джули ушла. Куда? В этом вопросе история намеренно оставляет пустоту.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-corner tl"></div><div class="card-corner tr"></div>
+        <div class="card-corner bl"></div><div class="card-corner br"></div>
+        <div class="card-tag">✦ Тайна</div>
+        <h3>Что будет дальше?</h3>
+        <p>«Продолжение следует». Мир изменился, но орден не уничтожен полностью. Некоторые хранители ушли. Они ещё вернутся?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ FACTS ═══════════════════════════════════ -->
+  <div id="tab-facts" class="tab-panel">
+    <div class="page-heading">
+      <h2>Лор и Интересные Факты</h2>
+      <div class="ornament-line">✦</div>
+      <p>Детали, которые делают мир живым</p>
+    </div>
+
+    <div class="section-break"><span>О персонажах</span></div>
+    <div class="grid-3">
+      <div class="fact-item">
+        <div class="fact-icon">🌹</div>
+        <div class="fact-title">Имя Лилис</div>
+        <div class="fact-text">Лилис — отсылка к Лилит, первой женщине из иудейской мифологии, которая отказалась подчиняться и была за это изгнана. Параллель с её судьбой в ордене неслучайна.</div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-icon">🎭</div>
+        <div class="fact-title">Маска Софи</div>
+        <div class="fact-text">Образ «избалованной дочери» защищал Софи от лишних ожиданий. Никто не требовал от неё долга, подвига или жертвы. Это была единственная форма свободы в ордене.</div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-icon">🕰️</div>
+        <div class="fact-title">100 лет Джули</div>
+        <div class="fact-text">Джули провела в мире мёртвых ровно столько, сколько нужно было для появления Лилис. Случайность? Или нити между мирами работали, даже когда орден их резал?</div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-icon">😔</div>
+        <div class="fact-title">Арьен Отвернулся</div>
+        <div class="fact-text">В момент казни Джули Арьен отвёл глаза. Это единственный момент, когда он признал, что делает неправильное. Но не остановился. Сто лет спустя история повторилась.</div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-icon">📚</div>
+        <div class="fact-title">Библиотека как Сердце</div>
+        <div class="fact-text">Всё решающее случилось в библиотеке: первая встреча Лилис и Софи, открытие истины, план освобождения. Знание — единственное оружие в этой истории.</div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-icon">✂️</div>
+        <div class="fact-title">Парадокс Ножниц</div>
+        <div class="fact-text">Ножницы созданы для разрезания — по определению это инструмент разрушения. Орден назвал его инструментом защиты. Метафора прямолинейная, но точная.</div>
+      </div>
+    </div>
+
+    <div class="section-break"><span>О Мире</span></div>
+    <div class="grid-3">
+      <div class="fact-item">
+        <div class="fact-icon">🌑</div>
+        <div class="fact-title">Почему «Теневые Розы»?</div>
+        <div class="fact-text">Роза — символ красоты и боли одновременно (шипы). «Теневые» — работа в пространстве между тьмой и светом. Название точно описывает суть: красота снаружи, боль внутри.</div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-icon">🔄</div>
+        <div class="fact-title">Ирония Жертв</div>
+        <div class="fact-text">Каждая жертва ордена «ради защиты мира» делала мир опаснее. Чем активнее орден «боролся» — тем хуже становилось. Классический пример контрпродуктивной системы.</div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-icon">💫</div>
+        <div class="fact-title">Мёртвые Не Враги</div>
+        <div class="fact-text">Ключевое открытие истории: мёртвые никогда не были угрозой. Они хотели покоя, уйти вовремя. Страх живых создал проблему, которой не существовало.</div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-icon">🌅</div>
+        <div class="fact-title">Звёзды — Это Они</div>
+        <div class="fact-text">В финале, когда Лилис и Софи смотрят ночью на небо, среди звёзд мелькают тени. Освобождённые души. Финальный образ: смерть — не конец, а часть пути.</div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-icon">📖</div>
+        <div class="fact-title">Утерянный Раздел</div>
+        <div class="fact-text">Запрещённый свиток хранился в разделе библиотеки, «считавшемся утерянным». Орден не уничтожил его — спрятал. Намеренно или случайно оставил путь к правде?</div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-icon">🤝</div>
+        <div class="fact-title">Сила Дружбы</div>
+        <div class="fact-text">Орден существовал на страхе и иерархии. Лилис и Софи победили на доверии и равенстве. Это не случайный контраст — это тема всей истории.</div>
+      </div>
+    </div>
+
+    <div class="section-break"><span>Темы</span></div>
+    <div class="grid-2">
+      <div class="lore-section">
+        <h3>Институты vs. Истина</h3>
+        <p>Орден — метафора любой организации, которая начиналась с хорошей цели, но выродилась в самоцель. Они защищали не миры — они защищали себя и свою версию реальности.</p>
+      </div>
+      <div class="lore-section" style="border-left-color: var(--pale-teal)">
+        <h3>Цена Незнания</h3>
+        <p>Джули заплатила жизнью за правду. Сто лет бессмертные духи страдали из-за невежества. Тысячи ритуалов во вред из-за нежелания проверить предположения.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ GLOSSARY ═══════════════════════════════════ -->
+  <div id="tab-glossary" class="tab-panel">
+    <div class="page-heading">
+      <h2>Глоссарий</h2>
+      <div class="ornament-line">✦</div>
+      <p>Термины и понятия вселенной</p>
+    </div>
+
+    <div class="card" style="padding: 20px 32px">
+      <div class="card-corner tl"></div><div class="card-corner tr"></div>
+      <div class="card-corner bl"></div><div class="card-corner br"></div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Единое</div>
+        <div class="glossary-def">Первоначальное состояние мироздания до Раскола. Всё существовало как одно целое без разделений, страха и времени. Некоторые тексты описывают его как «совершенное равновесие».</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Раскол</div>
+        <div class="glossary-def">Событие, разделившее Единое на два мира. Причина неизвестна (страх, жажда власти или случайность). Послужил началом всей истории с орденом.</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Мембрана</div>
+        <div class="glossary-def">Граница между миром живых и миром мёртвых. Изначально проницаемая — пропускала сны, предчувствия, призраков. Орден пытался сделать её непроницаемой, фактически разрушив.</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Нити</div>
+        <div class="glossary-def">Связи между мирами, возникающие из любви, родства, памяти. Это дороги, по которым души находят путь к следующему кругу. Орден считал их опасными и резал.</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Ритуальные Ножницы</div>
+        <div class="glossary-def">Артефакт, созданный первыми хранителями для разрезания нитей. Главный инструмент ордена. По иронии — главный инструмент разрушения.</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Хранитель</div>
+        <div class="glossary-def">Член ордена «Теневых роз». Иерархия: послушник → ученик → хранитель → старший хранитель → совет старейшин.</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Великий Ритуал</div>
+        <div class="glossary-def">Главный ритуал ордена — попытка окончательно закрыть все трещины между мирами. Требовал особой жертвы. Лилис была выращена именно для этой роли.</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Следующий Круг</div>
+        <div class="glossary-def">Место (или состояние), куда уходят освобождённые души. Природа неизвестна. Джули назвала это «уйти вовремя». Точное значение остаётся тайной.</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Избранная</div>
+        <div class="glossary-def">Титул, данный Лилис пророчеством. Орден интерпретировал его как «жертва». Лилис переосмыслила его как «та, кто изменит всё». Обе интерпретации оказались верны.</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Ересь</div>
+        <div class="glossary-def">По законам ордена — любое сомнение в правильности ритуалов и природы границ. Джули была казнена за ересь. Лилис совершила то же самое — но уже при другом балансе сил.</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Искусство Слияния</div>
+        <div class="glossary-def">Запрещённая магия из древних текстов. Не разрезает нити — соединяет миры. Применяется против природы ритуалов ордена. Лилис использовала её в финале.</div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Переход</div>
+        <div class="glossary-def">Запрещённый ритуал физического перемещения в мир мёртвых. Болезненный и опасный. Лилис стала первой, кто решился на него за столетия.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="rose-divider" style="margin: 0 auto 16px; max-width: 300px;">✦ ✧ ✦</div>
+  Летопись Миров · Орден Теневых Роз · (продолжение следует)
+</footer>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Particles
+const container = document.getElementById('particles');
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (8 + Math.random() * 15) + 's';
+  p.style.animationDelay = (Math.random() * 15) + 's';
+  p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+  const isGold = Math.random() > 0.6;
+  p.style.background = isGold ? '#c9922a' : '#8b2252';
+  container.appendChild(p);
+}
+
+// Animate stat bars on tab switch
+function animateStats() {
+  document.querySelectorAll('.stat-fill').forEach(bar => {
+    const w = bar.style.width;
+    bar.style.width = '0';
+    setTimeout(() => { bar.style.width = w; }, 100);
+  });
+}
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => setTimeout(animateStats, 100));
+});
+animateStats();
+</script>
+</body>
+</html>
